@@ -6,6 +6,7 @@ export default function ExperienceSection() {
     {
       role: 'Machine Learning Intern',
       company: 'Cognizant',
+      companyImage: '/internships/cognizant.png',
       location: 'Coimbatore',
       duration: 'April 2026 – July 2026',
       badge: '3-Month Internship',
@@ -22,6 +23,7 @@ export default function ExperienceSection() {
     {
       role: 'Data Science Intern',
       company: 'Nextskill',
+      companyImage: '/internships/nextskill tech.png',
       location: 'Coimbatore',
       duration: 'June 2025 – August 2025',
       badge: 'Data Science',
@@ -38,6 +40,7 @@ export default function ExperienceSection() {
     {
       role: 'AI Intern',
       company: 'Brainery Spot Technology',
+      companyImage: '/internships/brain spot tech.png',
       location: 'Coimbatore',
       duration: 'February 2025 – April 2025',
       badge: 'Artificial Intelligence',
@@ -104,13 +107,18 @@ export default function ExperienceSection() {
                         </span>
                       </div>
 
-                      {/* Role & Company */}
+                      {/* Role */}
                       <h3 className="text-xl font-bold text-slate-900 tracking-tight">
                         {exp.role}
                       </h3>
-                      <div className="flex items-center gap-2 text-sm font-semibold text-slate-700 mt-1">
-                        <span>{exp.company}</span>
-                        <span>•</span>
+                      
+                      {/* Company Logo & Location */}
+                      <div className="flex items-center gap-3 mt-2">
+                        <img 
+                          src={exp.companyImage} 
+                          alt={exp.company}
+                          className="h-8 w-auto object-contain"
+                        />
                         <span className="text-slate-500 font-normal flex items-center gap-1 text-xs">
                           <MapPin className="w-3 h-3 text-slate-400" />
                           {exp.location}
@@ -118,7 +126,7 @@ export default function ExperienceSection() {
                       </div>
 
                       {exp.description && (
-                        <p className="text-xs text-slate-600 italic mt-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                        <p className="text-xs text-slate-600 italic mt-3 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
                           "{exp.description}"
                         </p>
                       )}
