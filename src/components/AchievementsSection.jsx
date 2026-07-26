@@ -12,6 +12,7 @@ export default function AchievementsSection() {
       topic: 'Artificial Intelligence & Machine Learning Innovations',
       description: 'Secured First Place for presenting innovative research on advanced AI architectures, machine learning models, and real-world deployment challenges.',
       highlightColor: 'from-amber-500 to-yellow-600',
+      image: '/Achievements/bannari prize.jpeg',
     },
     {
       id: 2,
@@ -22,6 +23,7 @@ export default function AchievementsSection() {
       topic: 'Neuro-Interactive AI',
       description: 'Secured First Place presenting paper on "Neuro-Interactive AI" focusing on human-AI cognitive interaction, intelligent neural interfaces, and responsive ML feedback loops.',
       highlightColor: 'from-blue-600 to-indigo-600',
+      image: '/Achievements/karpagam prize.jpg',
     },
   ];
 
@@ -49,49 +51,58 @@ export default function AchievementsSection() {
           {achievements.map((ach) => (
             <div
               key={ach.id}
-              className="glass-card glass-card-hover p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between relative overflow-hidden group"
+              className="glass-card glass-card-hover rounded-2xl border border-slate-200 shadow-sm flex flex-col overflow-hidden group bg-white"
             >
-              {/* Gold trophy accent */}
-              <div className="absolute top-0 right-0 w-28 h-28 bg-amber-50 rounded-bl-full pointer-events-none transition-transform group-hover:scale-110" />
+              {/* Achievement Image - Full Cover */}
+              <div className="relative h-48 w-full overflow-hidden">
+                <img 
+                  src={ach.image} 
+                  alt={ach.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
 
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-12 h-12 rounded-2xl bg-amber-100 border border-amber-200 flex items-center justify-center text-amber-700 shadow-sm">
-                    <Trophy className="w-6 h-6" />
+              {/* Card Content */}
+              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-12 h-12 rounded-2xl bg-amber-100 border border-amber-200 flex items-center justify-center text-amber-700 shadow-sm">
+                      <Trophy className="w-6 h-6" />
+                    </div>
+                    <span className="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+                      {ach.award}
+                    </span>
                   </div>
-                  <span className="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
-                    {ach.award}
-                  </span>
-                </div>
 
-                <h3 className="text-xl font-bold text-slate-900 tracking-tight mb-2">
-                  {ach.title}
-                </h3>
+                  <h3 className="text-xl font-bold text-slate-900 tracking-tight mb-2">
+                    {ach.title}
+                  </h3>
 
-                <p className="text-xs font-semibold text-blue-600 mb-4">
-                  {ach.venue} • <span className="text-slate-500 font-medium">{ach.level}</span>
-                </p>
+                  <p className="text-xs font-semibold text-blue-600 mb-4">
+                    {ach.venue} • <span className="text-slate-500 font-medium">{ach.level}</span>
+                  </p>
 
-                <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 mb-4 space-y-1">
-                  <span className="text-[11px] font-bold uppercase text-slate-400 tracking-wider block">
-                    Presentation Topic
-                  </span>
-                  <p className="text-sm font-bold text-slate-800">
-                    {ach.topic}
+                  <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 mb-4 space-y-1">
+                    <span className="text-[11px] font-bold uppercase text-slate-400 tracking-wider block">
+                      Presentation Topic
+                    </span>
+                    <p className="text-sm font-bold text-slate-800">
+                      {ach.topic}
+                    </p>
+                  </div>
+
+                  <p className="text-slate-600 text-xs leading-relaxed">
+                    {ach.description}
                   </p>
                 </div>
 
-                <p className="text-slate-600 text-xs leading-relaxed">
-                  {ach.description}
-                </p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
-                <span className="flex items-center gap-1">
-                  <Medal className="w-4 h-4 text-amber-500" />
-                  Technical Excellence Award
-                </span>
-                <span className="font-bold text-slate-800">1st Place</span>
+                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+                  <span className="flex items-center gap-1">
+                    <Medal className="w-4 h-4 text-amber-500" />
+                    Technical Excellence Award
+                  </span>
+                  <span className="font-bold text-slate-800">1st Place</span>
+                </div>
               </div>
             </div>
           ))}
