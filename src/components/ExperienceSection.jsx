@@ -22,7 +22,7 @@ export default function ExperienceSection() {
     {
       role: 'Data Science Intern',
       company: 'Nextskill',
-      location: 'Remote / Hybrid',
+      location: 'Coimbatore',
       duration: 'June 2025 – August 2025',
       badge: 'Data Science',
       domain: ['Data Analysis', 'EDA', 'Machine Learning', 'Visualization', 'Python'],
