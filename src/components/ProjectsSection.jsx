@@ -229,10 +229,17 @@ export default function ProjectsSection() {
       {/* Project Details Modal */}
       {selectedProject && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto space-y-6 relative">
+          {/* 
+            MODAL STRUCTURE FIX: 
+            1. Removed global padding from the main container.
+            2. Added `flex flex-col` and `overflow-hidden` to respect rounded corners.
+            3. Header and Footer are now `shrink-0` with their own padding, making them naturally sticky.
+            4. Body handles the `flex-1` and `overflow-y-auto` scrolling.
+          */}
+          <div className="bg-white rounded-3xl max-w-3xl w-full shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col overflow-hidden relative">
             
-            {/* Modal Header */}
-            <div className="flex items-start justify-between pb-4 border-b border-slate-100 sticky top-0 bg-white z-10">
+            {/* Modal Header (Sticky Top) */}
+            <div className="flex items-start justify-between p-6 sm:p-8 pb-4 border-b border-slate-100 bg-white z-20 shrink-0">
               <div>
                 <span className="text-xs font-bold text-blue-600 bg-blue-50 border border-blue-100 px-3 py-1 rounded-full uppercase tracking-wider">
                   {selectedProject.category}
@@ -249,8 +256,8 @@ export default function ProjectsSection() {
               </button>
             </div>
 
-            {/* Modal Body */}
-            <div className="space-y-6">
+            {/* Modal Body (Scrollable) */}
+            <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6">
               {/* Project Overview */}
               <div>
                 <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-2 flex items-center gap-2">
@@ -353,8 +360,8 @@ export default function ProjectsSection() {
               </div>
             </div>
 
-            {/* Modal Footer */}
-            <div className="pt-6 border-t border-slate-100 flex items-center justify-end sticky bottom-0 bg-white">
+            {/* Modal Footer (Sticky Bottom) */}
+            <div className="flex items-center justify-end p-6 sm:p-8 pt-4 border-t border-slate-100 bg-white z-20 shrink-0">
               <button
                 onClick={() => setSelectedProject(null)}
                 className="px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors cursor-pointer"
